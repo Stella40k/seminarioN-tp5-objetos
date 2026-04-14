@@ -1,26 +1,30 @@
-async function operarEnServidor(operacion) {
+async function operarEnServidor(operacion, lenguaje) {
   const matrizA = obtenerMatriz("A");
   const matrizB = obtenerMatriz("B");
-
   if (!matrizA || !matrizB) return;
 
+  // Si es Node, va al puerto 3000. Si es Python, al 5000.
+  let url =
+    lenguaje === "node"
+      ? `http://localhost:3000/${operacion}`
+      : `http://localhost:5000/${operacion}`;
+
   try {
-    // Hacemos la petición al servidor Node
-    const response = await fetch(`/${operacion}`, {
+    const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ matrizA, matrizB }),
     });
 
     const data = await response.json();
-
     if (data.resultado) {
       mostrarResultado(data.resultado);
     } else {
-      alert("Error en el servidor: " + data.error);
+      alert("Error: " + data.error);
     }
   } catch (error) {
-    console.error("Error al conectar con el servidor:", error);
-    alert("Asegúrate de que el servidor Node esté corriendo.");
+    alert(
+      "Error de conexión. ¿Está el servidor de " + lenguaje + " encendido?",
+    );
   }
 }
