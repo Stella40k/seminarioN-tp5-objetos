@@ -1,28 +1,26 @@
-// Función para obtener los datos de una matriz dibujada
-function obtenerMatriz(nombre) {
-  const filas = parseInt(document.getElementById("inputFilas").value);
-  const columnas = parseInt(document.getElementById("inputColumnas").value);
-  let matriz = [];
-  let inputs = document.querySelectorAll(`.input-${nombre}`);
-  let index = 0;
+async function operarEnServidor(operacion) {
+  const matrizA = obtenerMatriz("A");
+  const matrizB = obtenerMatriz("B");
 
-  for (let i = 0; i < filas; i++) {
-    matriz[i] = [];
-    for (let j = 0; j < columnas; j++) {
-      let valor = inputs[index].value;
+  if (!matrizA || !matrizB) return;
 
-      // VALIDACIÓN: Si está vacío o no es un número
-      if (valor === "" || isNaN(valor)) {
-        alert(
-          `Error: La celda [${i}][${j}] de la Matriz ${nombre} está vacía o no es un número.`,
-        );
-        inputs[index].focus(); // Pone el cursor en el error
-        return null; // Rompe la ejecución
-      }
+  try {
+    // Hacemos la petición al servidor Node
+    const response = await fetch(`/${operacion}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ matrizA, matrizB }),
+    });
 
-      matriz[i][j] = Number(valor);
-      index++;
+    const data = await response.json();
+
+    if (data.resultado) {
+      mostrarResultado(data.resultado);
+    } else {
+      alert("Error en el servidor: " + data.error);
     }
+  } catch (error) {
+    console.error("Error al conectar con el servidor:", error);
+    alert("Asegúrate de que el servidor Node esté corriendo.");
   }
-  return matriz;
 }

@@ -20,6 +20,7 @@
   },
   "homepage": "https://github.com/Stella40k/seminarioN-tp5-objetos#readme",
   "dependencies": {
+    "express": "^5.2.1",
     "nodemon": "^3.1.14"
   }
 }
