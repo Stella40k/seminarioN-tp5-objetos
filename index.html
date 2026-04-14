@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Matrices: Suma y Multiplicación</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Operaciones con Matrices</h1>
+
+    <section id="configuracion">
+      <div>
+        <label>Filas:</label>
+        <input type="number" id="inputFilas" min="1" value="2" />
+        <label>Columnas:</label>
+        <input type="number" id="inputColumnas" min="1" value="2" />
+      </div>
+      <button onclick="generarTablas()">1. Dibujar Matrices</button>
+    </section>
+
+    <hr />
+
+    <section id="matrices-container">
+      <div id="contenedorA"></div>
+      <div id="contenedorB"></div>
+    </section>
+
+    <section id="acciones" style="display: none">
+      <button onclick="operar('sumar', 'local')">Sumar (Local)</button>
+      <button onclick="operar('multiplicar', 'local')">
+        Multiplicar (Local)
+      </button>
+      <br /><br />
+      <button onclick="operar('sumar', 'node')">Sumar (NodeJS)</button>
+      <button onclick="operar('multiplicar', 'python')">
+        Multiplicar (Python)
+      </button>
+    </section>
+
+    <hr />
+
+    <section id="resultado-container">
+      <h3>Resultado:</h3>
+      <div id="matrizResultado"></div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
